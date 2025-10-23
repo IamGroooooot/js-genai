@@ -15,7 +15,7 @@ const AUTHORIZATION_HEADER = 'Authorization';
 export class FakeAuth implements Auth {
   constructor(private readonly apiKey?: string) {}
 
-  async addAuthHeaders(headers: Headers): Promise<void> {
+  async addAuthHeaders(headers: Headers, _url?: string): Promise<void> {
     if (this.apiKey !== undefined) {
       if (headers.get(GOOGLE_API_KEY_HEADER) !== null) {
         return;

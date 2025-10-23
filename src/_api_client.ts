@@ -378,6 +378,7 @@ export class ApiClient {
       requestInit,
       patchedHttpOptions,
       request.abortSignal,
+      url.toString(),
     );
     return this.unaryApiCall(url, requestInit, request.httpMethod);
   }
@@ -433,6 +434,7 @@ export class ApiClient {
       requestInit,
       patchedHttpOptions,
       request.abortSignal,
+      url.toString(),
     );
     return this.streamApiCall(url, requestInit, request.httpMethod);
   }
@@ -441,6 +443,7 @@ export class ApiClient {
     requestInit: RequestInit,
     httpOptions: HttpOptions,
     abortSignal?: AbortSignal,
+    url?: string,
   ): Promise<RequestInit> {
     if ((httpOptions && httpOptions.timeout) || abortSignal) {
       const abortController = new AbortController();
@@ -473,7 +476,7 @@ export class ApiClient {
         httpOptions.extraBody as Record<string, unknown>,
       );
     }
-    requestInit.headers = await this.getHeadersInternal(httpOptions);
+    requestInit.headers = await this.getHeadersInternal(httpOptions, url);
     return requestInit;
   }
 
@@ -616,6 +619,7 @@ export class ApiClient {
 
   private async getHeadersInternal(
     httpOptions: HttpOptions | undefined,
+    url?: string,
   ): Promise<Headers> {
     const headers = new Headers();
     if (httpOptions && httpOptions.headers) {
@@ -631,7 +635,7 @@ export class ApiClient {
         );
       }
     }
-    await this.clientOptions.auth.addAuthHeaders(headers);
+    await this.clientOptions.auth.addAuthHeaders(headers, url);
     return headers;
   }
 
